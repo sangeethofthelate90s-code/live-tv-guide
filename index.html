@@ -89,6 +89,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 .chh .tier{display:block;color:rgba(214,218,226,.7)}.chh .tier.lk{color:var(--gold)}
 .chh .ht{display:block;color:rgba(245,246,248,.85)}
 .chh .mk{position:absolute;left:0;top:22px;width:4px;height:40px;border-radius:2px;background:var(--brand)}
+.chh.fh{background:rgba(255,255,255,.1);box-shadow:0 0 0 2px rgba(245,246,248,.45);z-index:2}
+.fvb{position:absolute;left:-14px;top:-14px;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--tx);background:rgba(28,30,36,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 16px rgba(0,0,0,.5);z-index:4;transition:transform .14s}
+.fvb.f{background:var(--tx);color:var(--dk);transform:scale(1.12);box-shadow:0 0 22px rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.5)}
 .chh.f{background:rgba(255,255,255,.12);box-shadow:0 0 0 3px var(--tx),0 0 28px rgba(255,255,255,.22),0 12px 28px rgba(0,0,0,.5);transform:scale(1.04);z-index:2}
 .chh.f .num{color:var(--tx)}
 .th{position:absolute;left:362px;width:150px;height:84px;border-radius:12px;background:#1a1c22 center/cover;opacity:.8;overflow:hidden}
@@ -253,6 +256,7 @@ const DAYF=['Thursday 10 Dec','Friday 11 Dec','Saturday 12 Dec','Sunday 13 Dec',
 const $=id=>document.getElementById(id);
 const P2=n=>String(n).padStart(2,'0');
 function fmt(t){t=((t%DAY)+DAY)%DAY;let h=Math.floor(t/60),m=t%60;const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+P2(m)+' '+ap}
+function fmtS(t){t=((t%DAY)+DAY)%DAY;const h=Math.floor(t/60)%12||12,m=t%60;return h+':'+P2(m)}
 function fmtR(s,e){let a=fmt(s),b=fmt(e);if(a.slice(-2)===b.slice(-2))a=a.slice(0,-3);return a+' – '+b}
 function dur(m){return m>=60?Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':''):m+'m'}
 const SV={
@@ -412,7 +416,7 @@ function renderDetails(p){const ht=$('ht');if(!p){ht.innerHTML='';return}
  const ch=CHM[p.ch],lk=locked(ch),air=airing(p),d=Math.floor(p.s/DAY);
  const t=tagFor(p);const pt=!lk&&ch.prem?`<span class="tag" style="background:rgba(255,255,255,.08);color:var(--tx2)">${ic('gem',18,2)}Premium</span>`:'';const tg=pt+(lk?`<span class="tag t-plan">${ic('lock',18,2.4)}Not in your plan</span>`:`<span class="tag ${t[0]}">${t[1]}</span>`);
  const bits=[GEN[p.a],(d>0?DAYS[d]+', ':'')+fmtR(p.s,p.e)];
- if(air)bits.push(dur(p.e-NOW)+' left');else if(d===0&&p.s-NOW<180)bits.push('Starts in '+dur(p.s-NOW));
+ 
  const rem=S.rem.has(p.ch+'|'+p.s);const rec=S.recs.has(p.ch+'|'+p.s);const plan=lk?PLANS[ch.plan]:null;const hl=HL[p.t];
  const line=lk?`<div class="a fx labm" style="top:360px;gap:12px;color:var(--gold)">${ic('lock',24)}Included in ${plan.n} · ${plan.p}</div>`
   :`<div class="a body" style="top:356px;width:960px;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${p.syn}</div>`;
@@ -452,15 +456,15 @@ function renderGrid(){const G=S.G,dv=dayView();
  let h='';const nowIn=S.view.d===0&&NOW>=G.win&&NOW<G.win+120;const nx=X(NOW);
  const di=dayIdx();h+=`<div class="lang${S.zone==='lang'?' f':''}">${S.lang==='All'?'All languages':S.lang}${ic('down',22,2.4)}</div>`;
  h+=`<div class="dstep${S.zone==='day'?' f':''}"><span class="cv${di===0?' off':''}">${ic('chevl',24,2.4)}</span><span>${STEPS[di][0]}</span><span class="cv${di===STEPS.length-1?' off':''}">${ic('chev',24,2.4)}</span></div>`;
- for(let t=G.win;t<G.win+120;t+=30){const x=X(t)+12;if(nowIn&&x<nx+80&&x+110>nx-70)continue;h+=`<div class="rt" style="left:${x}px;top:498px">${fmt(t)}</div>`}
- if(nowIn)h+=`<div class="nowp" style="left:${nx}px;top:494px">NOW 9:42</div>`;
+ for(let t=G.win;t<G.win+120;t+=30){const x=X(t)+12;h+=`<div class="rt" style="left:${x}px;top:498px">${fmtS(t)}</div>`}
+ if(nowIn)h+=`<div class="nowp" style="left:${nx}px;top:494px">NOW</div>`;
  $('ruler').innerHTML=h;
  let r='';const inG=S.zone==='grid',inC=S.zone==='chan';const fp=inG?focusP():null;
  for(let t=G.win+30;t<G.win+120;t+=30)r+=`<div class="rl" style="left:${X(t)}px;top:0;height:484px"></div>`;
  const thT=dv||S.view.w==='tonight'?G.win:NOW;
- for(let i=G.top;i<Math.min(ROWS.length,G.top+VR);i++){const {ch}=ROWS[i];const y=8+(i-G.top)*PITCH;const lk=locked(ch);const fr=(inG||inC)&&i===G.row;const cf=inC&&i===G.row;const fv=isFav(ch.c);
+ for(let i=G.top;i<Math.min(ROWS.length,G.top+VR);i++){const {ch}=ROWS[i];const y=8+(i-G.top)*PITCH;const lk=locked(ch);const inF=S.zone==='fav';const fr=(inG||inC||inF)&&i===G.row;const cf=(inC||inF)&&i===G.row;const hf=inF&&i===G.row;const fv=isFav(ch.c);
   const tier=lk?`<span class="tier lk">${ic('lock',18,2.2)}</span>`:ch.prem?`<span class="tier">${ic('gem',18,1.9)}</span>`:'';
-  r+=`<div class="chh${cf?' f':''}" style="top:${y}px">${S.P.ch===ch.c&&!dv&&!cf?'<div class="mk"></div>':''}${logo(ch)}<div class="num">${ch.num}</div><div class="ics">${cf?`<span class="ht">${ic('heart',18,1.8,fv)}</span>`:''}${tier}</div></div>`;
+  r+=`<div class="chh${cf&&!hf?' f':''}${hf?' fh':''}" style="top:${y}px">${cf?`<div class="fvb${hf?' f':''}${fv?' on':''}">${ic('heart',20,2,fv)}</div>`:''}${S.P.ch===ch.c&&!dv&&!cf?'<div class="mk"></div>':''}${logo(ch)}<div class="num">${ch.num}</div><div class="ics">${tier}</div></div>`;
   for(const p of PROG[ch.c]){if(p.e<=G.win||p.s>=G.win+120)continue;
    const x1=X(Math.max(p.s,G.win)),x2=X(Math.min(p.e,G.win+120));const w=x2-x1-8;if(w<8)continue;
    const f=inG&&i===G.row&&fp&&p.s===fp.s;const past=S.view.d===0&&p.e<=NOW;const air=airing(p);const rem=S.rem.has(p.ch+'|'+p.s);
@@ -480,7 +484,7 @@ function renderCal(){const c=$('cal');c.style.display=S.cal?'block':'none';if(!S
 function renderGuide(){renderHeader();renderSide();renderGrid();renderCats();
  let p=null;
  if(S.zone==='side'&&S.side.i>=2){const r=secFirst(S.side.i-2);p=r>=0?progAt(ROWS[r].ch.c,S.G.anc):null}
- else if(['chan','side','day','lang','app'].includes(S.zone)){const r=ROWS[S.G.row];if(r)p=progAt(r.ch.c,dayView()||S.view.w==='tonight'?S.G.anc:NOW)}
+ else if(['chan','fav','side','day','lang','app'].includes(S.zone)){const r=ROWS[S.G.row];if(r)p=progAt(r.ch.c,dayView()||S.view.w==='tonight'?S.G.anc:NOW)}
  if(!p)p=focusP();renderDetails(p)}
 
 // ---------- Search ----------
@@ -652,9 +656,13 @@ function guideKey(k){const G=S.G;
  if(S.zone==='day'){const di=dayIdx();
   if(k==='L'){if(di>0)stepDay(di-1);else S.zone='lang'}else if(k==='R'){if(di<STEPS.length-1)stepDay(di+1)}
   else if(k==='D'||k==='OK'){if(ROWS.length){S.zone='grid';setRow(G.row)}else openSide()}else if(k==='BACK'){S.zone='app';S.app.i=3}return}
- if((S.zone==='grid'||S.zone==='chan')&&!ROWS.length){S.zone='side';return}
+ if((S.zone==='grid'||S.zone==='chan'||S.zone==='fav')&&!ROWS.length){S.zone='side';return}
+ if(S.zone==='fav'){const ch=ROWS[G.row].ch;
+  if(k==='OK')toggleFav(ch.c);else if(k==='R')S.zone='chan';else if(k==='L')openSide();else if(k==='BACK'){S.zone='app';S.app.i=3}
+  else if(k==='U'){if(G.row>0){G.row--;fixTop()}else S.zone='day'}else if(k==='D'){if(G.row<ROWS.length-1){G.row++;fixTop()}}
+  return}
  if(S.zone==='chan'){const ch=ROWS[G.row].ch;
-  if(k==='OK')toggleFav(ch.c);else if(k==='R'){S.zone='grid';setRow(G.row)}else if(k==='L')openSide();else if(k==='BACK'){S.zone='app';S.app.i=3}
+  if(k==='OK'){if(locked(ch))openSheet(curP(ch.c));else play(ch.c)}else if(k==='R'){S.zone='grid';setRow(G.row)}else if(k==='L')S.zone='fav';else if(k==='BACK'){S.zone='app';S.app.i=3}
   else if(k==='U'){if(G.row>0){G.row--;fixTop()}else S.zone='day'}else if(k==='D'){if(G.row<ROWS.length-1){G.row++;fixTop()}}
   return}
  const ch=ROWS[G.row].ch,Lp=PROG[ch.c],p=focusP(),idx=Lp.indexOf(p);
