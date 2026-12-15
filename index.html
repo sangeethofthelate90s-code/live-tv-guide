@@ -83,15 +83,16 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 .day{position:absolute;left:160px;top:488px;height:48px;padding:0 16px 0 18px;border-radius:24px;display:flex;align-items:center;gap:10px;font:600 24px/30px Geist,sans-serif;background:rgba(255,255,255,.08);color:var(--tx)}
 .day.f{background:var(--tx);color:var(--dk);box-shadow:0 0 24px rgba(255,255,255,.22)}
 .chh{position:absolute;left:344px;width:210px;height:84px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.07);transition:background .12s}
-.chh .lgo{position:absolute;left:14px;top:13px}
+.chh .lgo{position:absolute;left:14px;top:13px;transform-origin:0 50%;transition:transform .16s}
+.chh.f .lgo,.chh.fh .lgo{transform:translateX(28px) scale(.84)}
 .chh .num{position:absolute;right:16px;top:14px;font:500 20px/24px Geist,sans-serif;color:var(--tx3)}
 .chh .ics{position:absolute;right:15px;bottom:14px;display:flex;align-items:center;gap:10px}
 .chh .tier{display:block;color:rgba(214,218,226,.7)}.chh .tier.lk{color:var(--gold)}
 .chh .ht{display:block;color:rgba(245,246,248,.85)}
 .chh .mk{position:absolute;left:0;top:22px;width:4px;height:40px;border-radius:2px;background:var(--brand)}
 .chh.fh{background:rgba(255,255,255,.1);box-shadow:0 0 0 2px rgba(245,246,248,.45);z-index:2}
-.fvb{position:absolute;left:-14px;top:-14px;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--tx);background:rgba(28,30,36,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 16px rgba(0,0,0,.5);z-index:4;transition:transform .14s}
-.fvb.f{background:var(--tx);color:var(--dk);transform:scale(1.12);box-shadow:0 0 22px rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.5)}
+.fvb{position:absolute;left:8px;top:8px;width:32px;height:32px;border-radius:16px;display:grid;place-items:center;color:var(--tx);background:rgba(28,30,36,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 16px rgba(0,0,0,.5);z-index:4;transition:transform .14s}
+.fvb.f{background:var(--tx);color:var(--dk);box-shadow:0 0 22px rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.5)}
 .chh.f{background:rgba(255,255,255,.12);box-shadow:0 0 0 3px var(--tx),0 0 28px rgba(255,255,255,.22),0 12px 28px rgba(0,0,0,.5);transform:scale(1.04);z-index:2}
 .chh.f .num{color:var(--tx)}
 .th{position:absolute;left:362px;width:150px;height:84px;border-radius:12px;background:#1a1c22 center/cover;opacity:.8;overflow:hidden}
@@ -271,6 +272,7 @@ const SV={
  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
  bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+ star:'<path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/>',
  restart:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
@@ -360,7 +362,7 @@ let PI=0;const PR=()=>PROFILES[PI];
 const isFav=c=>PR().fav.has(c);
 const SECS=[
  {k:'foryou',i:'foryou',l:'For You',chs:()=>PR().fy},
- {k:'fav',i:'heart',l:'Favourites',chs:()=>CH.filter(c=>isFav(c.c)).map(c=>c.c)},
+ {k:'fav',i:'star',l:'Favourites',chs:()=>CH.filter(c=>isFav(c.c)).map(c=>c.c)},
  {k:'recent',i:'clock',l:'Recent',chs:()=>PR().rec},
  {k:'sports',i:'trophy',l:'Sports',chs:()=>CH.filter(c=>c.cat==='sports').map(c=>({c:c.c,r:(()=>{const p=progAt(c.c,NOW);return HL[p.t]&&airing(p)?0:HL[p.t]?1:2})()})).sort((a,b)=>a.r-b.r).map(x=>x.c)},
  {k:'news',i:'news',l:'News',chs:()=>CH.filter(c=>c.cat==='news').map(c=>c.c)},
@@ -396,7 +398,7 @@ function defWin(){const v=S.view;return v.d>0?[v.d*DAY+20*60+30,v.d*DAY+21*60]:v
 function setView(w,d){S.view={w,d};const G=S.G;[G.win,G.anc]=defWin();setRow(G.row)}
 function jumpSection(si){const r=secFirst(si);if(r<0)return;const G=S.G;G.top=Math.max(0,Math.min(r,ROWS.length-VR));[G.win,G.anc]=defWin();setRow(r,true);fixTop()}
 
-let tT;function toast(icon,txt,sub,col){const t=$('toast');t.innerHTML=`<div class="d"${col?` style="color:${col};background:${col}22"`:''}>${ic(icon,26,2.2,icon==='heart')}</div><div><div class="lab">${txt}</div>${sub?`<div class="cap" style="color:var(--tx3);margin-top:2px">${sub}</div>`:''}</div>`;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),3000)}
+let tT;function toast(icon,txt,sub,col){const t=$('toast');t.innerHTML=`<div class="d"${col?` style="color:${col};background:${col}22"`:''}>${ic(icon,26,2.2,icon==='star')}</div><div><div class="lab">${txt}</div>${sub?`<div class="cap" style="color:var(--tx3);margin-top:2px">${sub}</div>`:''}</div>`;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),3000)}
 function logo(ch,sz='lg'){if(ch.logo)return `<div class="lgo ${sz}"><img src="${LOGO[ch.logo]}" alt="${ch.n}"></div>`;const [a,b,c]=ch.wm;return `<div class="lgo ${sz} wm"><span class="w1">${a}</span><span class="w2" style="color:${c}">${b}</span></div>`}
 function avatar(p,s){return `<div class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:linear-gradient(135deg,${p.g[0]},${p.g[1]})">${p.n[0]}</div>`}
 function card(p,f,extra=''){const ch=CHM[p.ch],lk=locked(ch),air=airing(p);
@@ -464,7 +466,7 @@ function renderGrid(){const G=S.G,dv=dayView();
  const thT=dv||S.view.w==='tonight'?G.win:NOW;
  for(let i=G.top;i<Math.min(ROWS.length,G.top+VR);i++){const {ch}=ROWS[i];const y=8+(i-G.top)*PITCH;const lk=locked(ch);const inF=S.zone==='fav';const fr=(inG||inC||inF)&&i===G.row;const cf=(inC||inF)&&i===G.row;const hf=inF&&i===G.row;const fv=isFav(ch.c);
   const tier=lk?`<span class="tier lk">${ic('lock',18,2.2)}</span>`:ch.prem?`<span class="tier">${ic('gem',18,1.9)}</span>`:'';
-  r+=`<div class="chh${cf&&!hf?' f':''}${hf?' fh':''}" style="top:${y}px">${cf?`<div class="fvb${hf?' f':''}${fv?' on':''}">${ic('heart',20,2,fv)}</div>`:''}${S.P.ch===ch.c&&!dv&&!cf?'<div class="mk"></div>':''}${logo(ch)}<div class="num">${ch.num}</div><div class="ics">${tier}</div></div>`;
+  r+=`<div class="chh${cf&&!hf?' f':''}${hf?' fh':''}" style="top:${y}px">${cf?`<div class="fvb${hf?' f':''}${fv?' on':''}">${ic('star',20,2,fv)}</div>`:''}${S.P.ch===ch.c&&!dv&&!cf?'<div class="mk"></div>':''}${logo(ch)}<div class="num">${ch.num}</div><div class="ics">${tier}</div></div>`;
   for(const p of PROG[ch.c]){if(p.e<=G.win||p.s>=G.win+120)continue;
    const x1=X(Math.max(p.s,G.win)),x2=X(Math.min(p.e,G.win+120));const w=x2-x1-8;if(w<8)continue;
    const f=inG&&i===G.row&&fp&&p.s===fp.s;const past=S.view.d===0&&p.e<=NOW;const air=airing(p);const rem=S.rem.has(p.ch+'|'+p.s);
@@ -519,7 +521,7 @@ function renderPlayer(){const P=S.P,ch=CHM[P.ch],p=curP(P.ch),lk=locked(ch);
  const nx=PROG[P.ch][PROG[P.ch].indexOf(p)+1];
  const pb=$('pb');pb.style.display=P.banner&&!lk?'block':'none';
  if(P.banner&&!lk){const rs=!!S.restart[P.ch];const frac=(NOW-p.s)/(p.e-p.s);const fv=isFav(ch.c);
-  const btns=[[rs?'live':'restart',rs?'Jump to live':'Restart from beginning'],['heart',fv?'Remove from favourites':'Add to favourites'],['guide','Open guide']];
+  const btns=[[rs?'live':'restart',rs?'Jump to live':'Restart from beginning'],['star',fv?'Remove from favourites':'Add to favourites'],['guide','Open guide']];
   pb.innerHTML=`<div class="scrim"></div>
   <div class="a fx" style="left:96px;top:676px;gap:16px">${logo(ch,'sm')}<span class="meta" style="color:var(--tx2)">${ch.n} · ${ch.num}</span>${rs?'<span class="tag t-day">From the start</span>':'<span class="tag t-live">Live</span>'}<span class="meta" style="color:var(--tx2)">${rs?dur(NOW-p.s)+' behind live':dur(p.e-NOW)+' left'}</span></div>
   <div class="a display ell" style="left:96px;top:724px;width:1500px">${p.t}</div>
@@ -527,7 +529,7 @@ function renderPlayer(){const P=S.P,ch=CHM[P.ch],p=curP(P.ch),lk=locked(ch);
   <div class="trk" style="left:226px;top:826px;width:1380px">${rs?`<u style="width:${frac*100}%"></u><b style="left:0"></b>`:`<i style="width:${frac*100}%"></i><b style="left:${frac*100}%"></b>`}</div>
   <div class="a cap" style="left:1626px;top:816px;color:var(--tx2)">${fmt(p.e)}</div>
   <div class="a fx" style="left:96px;top:864px;gap:14px"><span class="tag" style="padding:0;color:var(--tx3)">Next</span><span class="meta" style="color:var(--tx2)">${fmt(nx.s)}  ·  ${nx.t}</span></div>
-  <div class="a fx" style="left:96px;top:922px;gap:20px">${btns.map((b,i)=>`<span class="btn${i===P.bi?' f':''}">${ic(b[0],26,2.2,b[0]==='heart'&&fv)}${b[1]}</span>`).join('')}</div>`}
+  <div class="a fx" style="left:96px;top:922px;gap:20px">${btns.map((b,i)=>`<span class="btn${i===P.bi?' f':''}">${ic(b[0],26,2.2,b[0]==='star'&&fv)}${b[1]}</span>`).join('')}</div>`}
  const z=$('zap');const showZ=P.zap&&!P.banner&&!P.lastOpen;z.style.display=showZ?'flex':'none';
  if(showZ)z.innerHTML=`${logo(ch)}<div style="width:640px"><div class="lab ell">${p.t}</div><div class="cap" style="color:var(--tx2);margin-top:4px">${lk?'Not in your plan':'Live · '+dur(p.e-NOW)+' left'}</div></div>
   <div style="flex:1;min-width:0"><div class="tag" style="padding:0;height:24px;color:var(--tx3)">Next · ${fmt(nx.s)}</div><div class="labm ell" style="color:var(--tx2);margin-top:4px">${nx.t}</div></div>
@@ -627,7 +629,7 @@ function dlgKey(k){const D=S.dlg,p=D.p,key=p.ch+'|'+p.s;
   if(D.i===0){if(S.rem.has(key)){S.rem.delete(key);toast('bell','Reminder removed',p.t)}else{S.rem.add(key);toast('bell','Reminder set',`We’ll remind you at ${fmt(p.s-2)}${d>0?' on '+DAYS[d]:''}`)}D.i=2}
   else if(D.i===1){if(S.recs.has(key)){S.recs.delete(key);toast('recs','Recording cancelled',p.t)}else{S.recs.add(key);toast('recs','Recording scheduled','Find it under Recordings in the menu')}D.i=2}
   else S.dlg=null}}
-function toggleFav(c){const f=PR().fav;const ch=CHM[c];if(f.has(c)){f.delete(c);toast('heart','Removed from favourites',ch.n,'#E4E7EC')}else{f.add(c);toast('heart','Added to favourites',`${ch.n} · ${PR().n}’s favourites`,'#E4E7EC')}
+function toggleFav(c){const f=PR().fav;const ch=CHM[c];if(f.has(c)){f.delete(c);toast('star','Removed from favourites',ch.n,'#E4E7EC')}else{f.add(c);toast('star','Added to favourites',`${ch.n} · ${PR().n}’s favourites`,'#E4E7EC')}
  const cur=ROWS[S.G.row];buildRows();if(cur){let r=ROWS.findIndex(x=>x.ch===cur.ch&&x.si===cur.si);if(r<0)r=ROWS.findIndex(x=>x.ch===cur.ch);S.G.row=Math.max(0,r);fixTop()}}
 function openSide(){S.zone='side';S.side.i=2+(ROWS[S.G.row]?ROWS[S.G.row].si:0)}
 function closeSideTo(z){S.zone=z;if(z==='grid')setRow(S.G.row)}
