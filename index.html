@@ -58,7 +58,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   <div id="bg" class="a"><div class="hb"></div><div class="hb"></div></div>
   <div id="lockMark" class="a"><div class="disc"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></div><div class="h32">Channel not in your plan</div></div>
   <div id="hdr" class="a" style="left:0;top:0;width:1920px;height:110px"></div>
-  <div id="ht" class="a" style="left:160px;top:0;width:1100px;height:470px"></div>
+  <div id="ht" class="a" style="left:96px;top:0;width:1100px;height:470px"></div>
 
 <style>
 #grid{left:0;top:0;width:1920px;height:1080px;z-index:2}
@@ -69,13 +69,25 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 .hl{margin-left:12px;font-weight:700;background:linear-gradient(90deg,#FF6FA5 0%,#6FA8FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nowl{position:absolute;width:4px;background:var(--live);border-radius:2px;box-shadow:0 0 14px rgba(255,77,87,.55)}
 .nowp{position:absolute;transform:translateX(-50%);height:32px;padding:0 12px;border-radius:16px;background:var(--live);color:#fff;font:600 20px/32px Geist,sans-serif;letter-spacing:.04em;white-space:nowrap;z-index:3}
+.lang{position:absolute;left:96px;top:488px;width:220px;height:48px;padding:0 16px 0 20px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;font:600 22px/28px Geist,sans-serif;background:rgba(255,255,255,.08);color:var(--tx)}
+.lang.f{background:var(--tx);color:var(--dk);box-shadow:0 0 24px rgba(255,255,255,.22)}
+.dstep{position:absolute;left:344px;top:488px;width:210px;height:48px;padding:0 10px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;font:600 24px/30px Geist,sans-serif;background:rgba(255,255,255,.08);color:var(--tx)}
+.dstep .cv{display:grid;place-items:center;opacity:.9}.dstep .cv.off{opacity:.25}
+.dstep.f{background:var(--tx);color:var(--dk);box-shadow:0 0 24px rgba(255,255,255,.22)}
+.cat{position:absolute;left:96px;width:220px;height:48px;padding:0 20px;border-radius:24px;display:flex;align-items:center;font:500 26px/32px Geist,sans-serif;color:var(--tx3);white-space:nowrap}
+.cat.on{color:var(--tx);font-weight:600;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.09)}
+.cat.f{background:var(--tx);color:var(--dk);font-weight:600;box-shadow:0 0 28px rgba(255,255,255,.22)}
+.cat.empty{opacity:.4}
+#lmenu{left:96px;top:548px;width:280px;padding:10px;border-radius:22px;background:rgba(24,26,32,.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.7);z-index:6;display:none}
+#catcol{left:0;top:0;z-index:3}
 .day{position:absolute;left:160px;top:488px;height:48px;padding:0 16px 0 18px;border-radius:24px;display:flex;align-items:center;gap:10px;font:600 24px/30px Geist,sans-serif;background:rgba(255,255,255,.08);color:var(--tx)}
 .day.f{background:var(--tx);color:var(--dk);box-shadow:0 0 24px rgba(255,255,255,.22)}
-.chh{position:absolute;left:160px;width:190px;height:84px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.07);transition:background .12s}
-.chh .lgo{position:absolute;left:12px;top:13px}
-.chh .num{position:absolute;right:12px;bottom:8px;font:500 20px/24px Geist,sans-serif;color:var(--tx3)}
-.chh .tier{position:absolute;right:10px;top:9px;color:rgba(214,218,226,.7)}.chh .tier.lk{color:var(--gold)}
-.chh .ht{position:absolute;left:8px;top:7px;color:rgba(245,246,248,.78)}
+.chh{position:absolute;left:344px;width:210px;height:84px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 0 0 1px rgba(255,255,255,.07);transition:background .12s}
+.chh .lgo{position:absolute;left:14px;top:13px}
+.chh .num{position:absolute;right:16px;top:14px;font:500 20px/24px Geist,sans-serif;color:var(--tx3)}
+.chh .ics{position:absolute;right:15px;bottom:14px;display:flex;align-items:center;gap:10px}
+.chh .tier{display:block;color:rgba(214,218,226,.7)}.chh .tier.lk{color:var(--gold)}
+.chh .ht{display:block;color:rgba(245,246,248,.85)}
 .chh .mk{position:absolute;left:0;top:22px;width:4px;height:40px;border-radius:2px;background:var(--brand)}
 .chh.f{background:rgba(255,255,255,.12);box-shadow:0 0 0 3px var(--tx),0 0 28px rgba(255,255,255,.22),0 12px 28px rgba(0,0,0,.5);transform:scale(1.04);z-index:2}
 .chh.f .num{color:var(--tx)}
@@ -110,6 +122,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
   <div id="grid" class="a"><div id="ruler"></div><div id="rows"></div></div>
   <div id="fade" class="a"></div>
   <div id="menu" class="a"></div>
+  <div id="catcol" class="a"></div>
+  <div id="lmenu" class="a"></div>
   <div id="cal" class="a"></div>
 </div>
 
@@ -198,15 +212,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #toast{right:96px;top:120px;z-index:12;display:flex;align-items:center;gap:16px;padding:18px 28px 18px 18px;border-radius:24px;background:rgba(18,20,26,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:none}
 #toast .d{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(124,156,255,.18);color:var(--brand)}
-#splash{inset:0;z-index:20;background:radial-gradient(1000px 640px at 50% 45%,#161c34 0,var(--bg) 72%)}
-.sp-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1240px;text-align:center}
-.sp-c .go{margin-top:36px}
-.sp-c .map{margin:44px auto 0;width:1040px}
+#splash{inset:0;z-index:20;background:radial-gradient(1000px 700px at 78% 45%,#1a2140 0,var(--bg) 70%)}
+.sp-l{position:absolute;left:160px;top:120px;width:1040px}
+.sp-r{position:absolute;left:1300px;top:230px}
 .sp-r{position:absolute;left:1300px;top:230px}
 .map{margin-top:52px;border-radius:24px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
-.mh,.mr{display:grid;grid-template-columns:420px 1fr 1fr;align-items:center;padding:0 36px;text-align:left}
+.mh,.mr{display:grid;grid-template-columns:380px 1fr 1fr;align-items:center;padding:0 32px}
 .mh{height:60px;font:600 20px/24px Geist,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);background:rgba(255,255,255,.04)}
-.mr{height:100px;border-top:1px solid rgba(255,255,255,.07)}
+.mr{height:104px;border-top:1px solid rgba(255,255,255,.07)}
 .go .kc{background:rgba(10,11,14,.1);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),inset 0 0 0 1px rgba(10,11,14,.18);color:var(--dk);height:46px;min-width:0}
 .keys{display:grid;grid-template-columns:auto auto;gap:22px 32px;align-items:center;margin:56px 0 64px}
 .kc{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:52px;padding:0 16px;border-radius:12px;color:var(--tx);background:rgba(255,255,255,.08);box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12);font:600 24px/1 Geist,sans-serif}
@@ -234,7 +247,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 
 <script>
 {
-const NOW=21*60+42, DAY=1440, GX=524, PXW=1300, PITCH=96, VR=5;
+const NOW=21*60+42, DAY=1440, GX=566, PXW=1258, PITCH=96, VR=5;
 const DAYS=['Thu 10 Dec','Fri 11 Dec','Sat 12 Dec','Sun 13 Dec','Mon 14 Dec','Tue 15 Dec','Wed 16 Dec'];
 const DAYF=['Thursday 10 Dec','Friday 11 Dec','Saturday 12 Dec','Sunday 13 Dec','Monday 14 Dec','Tuesday 15 Dec','Wednesday 16 Dec'];
 const $=id=>document.getElementById(id);
@@ -243,6 +256,7 @@ function fmt(t){t=((t%DAY)+DAY)%DAY;let h=Math.floor(t/60),m=t%60;const ap=h>=12
 function fmtR(s,e){let a=fmt(s),b=fmt(e);if(a.slice(-2)===b.slice(-2))a=a.slice(0,-3);return a+' – '+b}
 function dur(m){return m>=60?Math.floor(m/60)+'h'+(m%60?' '+(m%60)+'m':''):m+'m'}
 const SV={
+ chevl:'<path d="M14.5 6l-6 6 6 6"/>',
  rec:'<circle cx="12" cy="12" r="7"/>',
  cal:'<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
  recs:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
@@ -353,13 +367,13 @@ const NSEC=SECS.length; // sidebar items: 0 profile, 1 search, 2.. sections
 const DM=[{l:'Today',s:'Today',w:'now',d:0},{l:'Tonight',s:'Tonight',w:'tonight',d:0},{l:'Tomorrow',s:'Tomorrow',w:'day',d:1},{l:'Pick a date',w:'pick'}];
 const KEYSET=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ',' ','⌫'];
 
-const S={splash:true,mode:'guide',zone:'grid',view:{w:'now',d:0},
+const S={lang:'All',lmenu:null,splash:true,mode:'guide',zone:'grid',view:{w:'now',d:0},
  G:{row:0,top:0,ps:0,anc:NOW,win:1290},side:{i:2},menu:null,SH:null,
  Q:{open:false,q:'',k:0,z:'kb',r:0},prof:null,app:{i:3},dlg:null,tip:0,cal:null,recs:new Set(),RC:{open:false,i:0},rplay:null,
  P:{ch:'AS1',last:'P24',banner:false,bi:0,zap:false,lastOpen:false},restart:{},rem:new Set()};
 
 let ROWS=[];
-function buildRows(){ROWS=[];SECS.forEach((s,si)=>{for(const c of s.chs())ROWS.push({ch:CHM[c],si})})}
+function buildRows(){ROWS=[];SECS.forEach((s,si)=>{for(const c of s.chs()){const ch=CHM[c];if(S.lang!=='All'&&ch.lang!==S.lang)continue;ROWS.push({ch,si})}})}
 const secFirst=si=>ROWS.findIndex(r=>r.si===si);
 const dayView=()=>S.view.d>0;
 const minWin=()=>S.view.d===0?1290:S.view.d*DAY+18*60;
@@ -409,28 +423,35 @@ function renderDetails(p){const ht=$('ht');if(!p){ht.innerHTML='';return}
 
 // ---------- Header ----------
 function activeSec(){if(S.zone==='side'&&S.side.i>=2&&S.side.i<NSEC+2)return S.side.i-2;return ROWS[S.G.row]?ROWS[S.G.row].si:0}
-function renderHeader(){$('hdr').classList.toggle('off',S.zone==='side'||S.zone==='app');$('hdr').innerHTML=`<div class="a h32" style="right:96px;top:58px">9:42 PM</div>`}
+function renderHeader(){$('hdr').classList.toggle('off',S.zone==='app');$('hdr').innerHTML=`<div class="a h32" style="right:96px;top:58px">9:42 PM</div>`}
 
 // ---------- Sidebar ----------
-const APPM=[['prof',''],['search','Search'],['home','Home'],['tv','Live TV'],['play','On Demand'],['bookmark','My Stuff']];
-function renderSide(){const open=S.zone==='side'||S.zone==='app';const app=S.zone==='app';const a=activeSec();const fi=S.side.i;
+const APPM=[['prof',''],['search','Search'],['home','Home'],['tv','Live TV'],['play','On Demand'],['recs','Recordings']];
+function renderSide(){const open=S.zone==='app';const app=S.zone==='app';const a=activeSec();const fi=S.side.i;
  $('side').classList.toggle('on',open);$('glow').classList.toggle('on',open);$('sdim').classList.toggle('on',open);
  // collapsed rail: avatar, search, section ticks (teases the panel)
- $('rail').innerHTML=`<div class="ri" style="top:428px">${ic('search',28,2)}</div>`+
-  SECS.map((s,i)=>`<div class="ri${i===a?' on':''}" style="top:${500+i*52}px">${ic(s.i,30,1.8)}</div>`).join('')+`<div class="rdv" style="top:924px"></div><div class="ri" style="top:940px">${ic('recs',28,1.9)}</div>`;
- if(app){const ai=S.app.i;$('panel').innerHTML=`<div class="prof${ai===0?' f':''}">${avatar(PR(),48)}${PR().n}${ic('down',22,2.4)}</div>`+
+ $('rail').innerHTML='';
+ {const ai=S.app.i;$('panel').innerHTML=`<div class="prof${ai===0?' f':''}">${avatar(PR(),48)}${PR().n}${ic('down',22,2.4)}</div>`+
   APPM.slice(1).map((m,j)=>{const i=j+1;return `<div class="si${i===3&&ai!==3?' on':''}${ai===i?' f':''}" style="top:${440+j*64}px">${ic(m[0],30,1.9)}${m[1]}</div>`}).join('')+
-  `<div class="a cap" style="left:84px;top:780px;width:360px;color:var(--tx3)">App menu · only Live TV is built in this prototype</div>`;return}
+  `<div class="a cap" style="left:84px;top:780px;width:360px;color:var(--tx3)">Main menu · Home and On Demand are outside this prototype</div>`;return}
  $('panel').innerHTML=`<div class="sfield${open&&fi===1?' f':''}">${ic('search',26,2)}Search channels &amp; shows</div>`+
   SECS.map((s,i)=>`<div class="si${i===a&&!(fi===i+2)?' on':''}${open&&fi===i+2?' f':''}" style="top:${500+i*52}px">${ic(s.i,30,1.8)}${s.l}</div>`).join('')+`<div class="rdv" style="top:924px;left:80px;width:340px"></div><div class="si${open&&fi===NSEC+2?' f':''}" style="top:940px">${ic('recs',28,1.9)}Recordings<span class="cap" style="margin-left:auto;opacity:.75">${REC_LIB.length+S.recs.size}</span></div>`}
 
 // ---------- Grid ----------
+const STEPS=[['Today','now',0],['Tonight','tonight',0],['Tomorrow','day',1],...[2,3,4,5,6].map(d=>[DAYS[d],'day',d])];
+function dayIdx(){const v=S.view;return v.d===0?(v.w==='tonight'?1:0):v.d+1}
+function stepDay(i){const st=STEPS[i];setView(st[1],st[2])}
+const LANGS=['All','English','Hindi'];
+function renderCats(){const a=activeSec();const inC=S.zone==='side';
+ $('catcol').innerHTML=SECS.map((s,i)=>`<div class="cat${i===a&&!(inC&&S.side.i===i+2)?' on':''}${inC&&S.side.i===i+2?' f':''}${secFirst(i)<0?' empty':''}" style="top:${552+i*52}px">${s.l}</div>`).join('');
+ const lm=$('lmenu');lm.style.display=S.lmenu!=null?'block':'none';
+ if(S.lmenu!=null)lm.innerHTML=LANGS.map((l,i)=>`<div class="mi${l===S.lang?' sel':''}${i===S.lmenu?' f':''}">${l==='All'?'All languages':l}${l===S.lang?`<span class="ck">${ic('check',22,2.6)}</span>`:''}</div>`).join('')}
 function menuIndex(){const v=S.view;if(v.d===0)return v.w==='tonight'?1:0;return v.d===1?2:3}
 function dayChip(){const v=S.view;return v.d>=2?DAYS[v.d].slice(0,6):DM[menuIndex()].l}
 function renderGrid(){const G=S.G,dv=dayView();
  let h='';const nowIn=S.view.d===0&&NOW>=G.win&&NOW<G.win+120;const nx=X(NOW);
- h+=`<div class="day${S.zone==='day'?' f':''}">${dayChip()}${ic('down',22,2.4)}</div>`;
- h+=`<div class="rt" style="left:362px;top:498px">${dv||S.view.w==='tonight'?'At '+fmt(G.win):'Now playing'}</div>`;
+ const di=dayIdx();h+=`<div class="lang${S.zone==='lang'?' f':''}">${S.lang==='All'?'All languages':S.lang}${ic('down',22,2.4)}</div>`;
+ h+=`<div class="dstep${S.zone==='day'?' f':''}"><span class="cv${di===0?' off':''}">${ic('chevl',24,2.4)}</span><span>${STEPS[di][0]}</span><span class="cv${di===STEPS.length-1?' off':''}">${ic('chev',24,2.4)}</span></div>`;
  for(let t=G.win;t<G.win+120;t+=30){const x=X(t)+12;if(nowIn&&x<nx+80&&x+110>nx-70)continue;h+=`<div class="rt" style="left:${x}px;top:498px">${fmt(t)}</div>`}
  if(nowIn)h+=`<div class="nowp" style="left:${nx}px;top:494px">NOW 9:42</div>`;
  $('ruler').innerHTML=h;
@@ -438,10 +459,8 @@ function renderGrid(){const G=S.G,dv=dayView();
  for(let t=G.win+30;t<G.win+120;t+=30)r+=`<div class="rl" style="left:${X(t)}px;top:0;height:484px"></div>`;
  const thT=dv||S.view.w==='tonight'?G.win:NOW;
  for(let i=G.top;i<Math.min(ROWS.length,G.top+VR);i++){const {ch}=ROWS[i];const y=8+(i-G.top)*PITCH;const lk=locked(ch);const fr=(inG||inC)&&i===G.row;const cf=inC&&i===G.row;const fv=isFav(ch.c);
-  const tier=lk?`<div class="tier lk">${ic('lock',18,2.2)}</div>`:ch.prem?`<div class="tier">${ic('gem',18,1.9)}</div>`:'';
-  r+=`<div class="chh${cf?' f':''}" style="top:${y}px">${S.P.ch===ch.c&&!dv&&!cf?'<div class="mk"></div>':''}${cf?`<div class="ht">${ic('heart',18,1.8,fv)}</div>`:''}${tier}${logo(ch)}<div class="num">${ch.num}</div></div>`;
-  const tp=progAt(ch.c,thT);
-  r+=`<div class="th${fr?' fr':''}${lk?' lk':''}" style="top:${y}px;background-image:url(${IMG[tp.a]})"></div>${lk?`<div class="thl" style="top:${y}px">${ic('lock',30,2.2)}</div>`:''}`;
+  const tier=lk?`<span class="tier lk">${ic('lock',18,2.2)}</span>`:ch.prem?`<span class="tier">${ic('gem',18,1.9)}</span>`:'';
+  r+=`<div class="chh${cf?' f':''}" style="top:${y}px">${S.P.ch===ch.c&&!dv&&!cf?'<div class="mk"></div>':''}${logo(ch)}<div class="num">${ch.num}</div><div class="ics">${cf?`<span class="ht">${ic('heart',18,1.8,fv)}</span>`:''}${tier}</div></div>`;
   for(const p of PROG[ch.c]){if(p.e<=G.win||p.s>=G.win+120)continue;
    const x1=X(Math.max(p.s,G.win)),x2=X(Math.min(p.e,G.win+120));const w=x2-x1-8;if(w<8)continue;
    const f=inG&&i===G.row&&fp&&p.s===fp.s;const past=S.view.d===0&&p.e<=NOW;const air=airing(p);const rem=S.rem.has(p.ch+'|'+p.s);
@@ -458,10 +477,10 @@ function renderCal(){const c=$('cal');c.style.display=S.cal?'block':'none';if(!S
  c.innerHTML=`<div class="fx" style="justify-content:space-between"><span class="lab">December 2026</span><span class="cap" style="color:var(--tx3)">Thu 10 Dec · today</span></div>
  <div class="cg wk">${['M','T','W','T','F','S','S'].map(x=>`<div>${x}</div>`).join('')}</div><div class="cg">${g}</div>
  <div class="cap" style="color:var(--tx3);margin-top:14px">The guide covers the next 7 days.</div>`}
-function renderGuide(){renderHeader();renderSide();renderGrid();
+function renderGuide(){renderHeader();renderSide();renderGrid();renderCats();
  let p=null;
  if(S.zone==='side'&&S.side.i>=2){const r=secFirst(S.side.i-2);p=r>=0?progAt(ROWS[r].ch.c,S.G.anc):null}
- else if(S.zone==='chan'||S.zone==='side'||S.zone==='day'){const r=ROWS[S.G.row];if(r)p=progAt(r.ch.c,dayView()||S.view.w==='tonight'?S.G.anc:NOW)}
+ else if(['chan','side','day','lang','app'].includes(S.zone)){const r=ROWS[S.G.row];if(r)p=progAt(r.ch.c,dayView()||S.view.w==='tonight'?S.G.anc:NOW)}
  if(!p)p=focusP();renderDetails(p)}
 
 // ---------- Search ----------
@@ -533,20 +552,21 @@ function renderSheet(){const SH=S.SH;$('sheet').classList.toggle('on',!!SH);$('d
  $('sc').innerHTML=h}
 
 function renderSplash(){const sp=$('splash');sp.style.display=S.splash?'block':'none';if(!S.splash)return;
- const K=t=>`<span class="kc">${t}</span>`;const arrows=K('↑')+K('↓')+K('←')+K('→');
- const rows=[['Move','Move focus around the guide',arrows,arrows],['OK','Select, play, set a reminder or recording',K('return'),K('Enter')],['Back','Step back to Today ▾, then categories',K('delete'),K('Backspace')]];
- sp.innerHTML=`<div class="sp-c">
-  <div class="fx" style="gap:16px;justify-content:center;color:var(--tx)">${ic('tv',52,2)}<span class="h44">Live TV guide</span></div>
-  <div class="body" style="color:var(--tx2);margin-top:24px">An interactive prototype of a smarter guide for a 500+ channel live TV service.</div>
-  <div class="body" style="color:var(--tx2);margin-top:6px">Designed for a TV remote’s D-pad. On a laptop, your keyboard plays the remote.</div>
+ const K=(t,w)=>`<span class="kc"${w?` style="min-width:${w}px"`:''}>${t}</span>`;
+ const arrows=K('↑')+K('↓')+K('←')+K('→');
+ const rows=[['Up · Down · Left · Right','Move focus',arrows,arrows],['OK','Select, play, confirm',K('return'),K('Enter')],['Back','Go back one step',K('delete'),K('Backspace')]];
+ sp.innerHTML=`<div class="sp-l">
+  <div class="fx" style="gap:16px;color:var(--tx2)">${ic('tv',44,2.1)}<span class="h32" style="color:var(--tx)">Live TV</span><span class="meta" style="color:var(--tx3)">· interactive prototype</span></div>
+  <div class="display" style="margin-top:34px">Smarter live TV guide</div>
+  <div class="body" style="color:var(--tx2);margin-top:18px;max-width:1040px">Designed for a TV remote’s D-pad. On a desktop / laptop, your keyboard plays the remote. Please refer to the following table for instructions:</div>
   <div class="map">
-   <div class="mh"><span>Remote</span><span>Mac</span><span>Windows</span></div>
-   ${rows.map(r=>`<div class="mr"><div><div class="lab">${r[0]}</div><div class="cap" style="color:var(--tx3);margin-top:4px;white-space:normal">${r[1]}</div></div><div class="fx" style="gap:8px">${r[2]}</div><div class="fx" style="gap:8px">${r[3]}</div></div>`).join('')}
+   <div class="mh"><span>On the remote</span><span>Mac</span><span>Windows</span></div>
+   ${rows.map(r=>`<div class="mr"><div><div class="lab">${r[0]}</div><div class="cap" style="color:var(--tx3);margin-top:4px">${r[1]}</div></div><div class="fx" style="gap:8px">${r[2]}</div><div class="fx" style="gap:8px">${r[3]}</div></div>`).join('')}
   </div>
-  <div class="meta" style="color:var(--tx2);margin-top:30px">Things to try: browse by category · plan tomorrow night · open a locked channel · change channel in full screen</div>
-  <div class="go">Press ${K('return')} or ${K('Enter')} to start</div>
-  <div class="cap" style="color:var(--tx3);margin-top:24px">Keys not responding? Click once on the screen. Channels, programmes and prices are fictional.</div>
- </div>`}
+  <div class="fx" style="gap:28px;margin-top:52px"><div class="go">Press ${K('return')} on Mac or ${K('Enter')} on Windows to start</div></div>
+  <div class="cap" style="color:var(--tx3);margin-top:28px">If the keys don’t respond, click once anywhere on the screen. Channels, programmes and prices are fictional.</div>
+ </div>
+ <div class="sp-r">${DPAD}<div class="cap" style="color:var(--tx3);text-align:center;margin-top:22px">The six buttons this guide is designed for</div></div>`}
 const DPAD=`<svg width="460" height="560" viewBox="0 0 460 560" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block">
  <rect x="30" y="10" width="400" height="540" rx="120" fill="#16181E" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
  <circle cx="230" cy="220" r="150" fill="#1F2229" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
@@ -586,11 +606,11 @@ function renderRplay(){const el=$('rplay');el.style.display=S.rplay?'block':'non
  <div class="a cap" style="left:96px;top:916px;color:var(--tx2)">0:14 / ${x.len}</div>`}
 function recsKey(k){const L=recItems();const R=S.RC;
  if(k==='U')R.i=Math.max(0,R.i-1);else if(k==='D')R.i=Math.min(L.length-1,R.i+1);
- else if(k==='BACK'){R.open=false;S.zone='side';S.side.i=NSEC+2}
+ else if(k==='BACK'){R.open=false;S.zone='app';S.app.i=5}
  else if(k==='OK'){const x=L[R.i];if(x.sched){const key=x.p.ch+'|'+x.p.s;S.dlg={p:x.p,i:2}}else S.rplay=x}}
 function renderDlg(){const el=$('dlg');el.classList.toggle('on',!!S.dlg);if(!S.dlg)return;const {p,i}=S.dlg;const ch=CHM[p.ch];const key=p.ch+'|'+p.s;const rem=S.rem.has(key),rec=S.recs.has(key);const any=rem||rec;
  const b=[[rem?'Remove reminder':'Remind me','bell'],[rec?'Cancel recording':'Record','rec'],[any?'Done':'Not now','']];
- const note=any?[rem?'Reminder on for '+fmt(p.s-2):'',rec?'Recording scheduled · it will appear in Recordings':''].filter(Boolean).join('  ·  '):'A reminder pops up two minutes before it starts. Recordings are saved to Recordings in the sidebar.';
+ const note=any?[rem?'Reminder on for '+fmt(p.s-2):'',rec?'Recording scheduled · it will appear in Recordings':''].filter(Boolean).join('  ·  '):'A reminder pops up two minutes before it starts. Recordings are saved to Recordings in the menu.';
  $('dlgc').innerHTML=`<div class="dic">${ic('bell',34,2)}</div>
  <div class="h44" style="margin-top:28px">${any?'You’re set for this':'Remind you or record it?'}</div>
  <div class="lab" style="margin-top:22px">${p.t}</div>
@@ -601,22 +621,22 @@ function dlgKey(k){const D=S.dlg,p=D.p,key=p.ch+'|'+p.s;
  if(k==='L')D.i=Math.max(0,D.i-1);else if(k==='R')D.i=Math.min(2,D.i+1);else if(k==='BACK')S.dlg=null;
  else if(k==='OK'){const d=Math.floor(p.s/DAY);
   if(D.i===0){if(S.rem.has(key)){S.rem.delete(key);toast('bell','Reminder removed',p.t)}else{S.rem.add(key);toast('bell','Reminder set',`We’ll remind you at ${fmt(p.s-2)}${d>0?' on '+DAYS[d]:''}`)}D.i=2}
-  else if(D.i===1){if(S.recs.has(key)){S.recs.delete(key);toast('recs','Recording cancelled',p.t)}else{S.recs.add(key);toast('recs','Recording scheduled','Find it in Recordings in the sidebar')}D.i=2}
+  else if(D.i===1){if(S.recs.has(key)){S.recs.delete(key);toast('recs','Recording cancelled',p.t)}else{S.recs.add(key);toast('recs','Recording scheduled','Find it under Recordings in the menu')}D.i=2}
   else S.dlg=null}}
 function toggleFav(c){const f=PR().fav;const ch=CHM[c];if(f.has(c)){f.delete(c);toast('heart','Removed from favourites',ch.n,'#E4E7EC')}else{f.add(c);toast('heart','Added to favourites',`${ch.n} · ${PR().n}’s favourites`,'#E4E7EC')}
  const cur=ROWS[S.G.row];buildRows();if(cur){let r=ROWS.findIndex(x=>x.ch===cur.ch&&x.si===cur.si);if(r<0)r=ROWS.findIndex(x=>x.ch===cur.ch);S.G.row=Math.max(0,r);fixTop()}}
 function openSide(){S.zone='side';S.side.i=2+(ROWS[S.G.row]?ROWS[S.G.row].si:0)}
 function closeSideTo(z){S.zone=z;if(z==='grid')setRow(S.G.row)}
 function sideKey(k){const sd=S.side;
- if(k==='U'){if(sd.i>1){sd.i--;while(sd.i>=2&&secFirst(sd.i-2)<0)sd.i--;if(sd.i>=2)jumpSection(sd.i-2)}}
- else if(k==='D'){if(sd.i===NSEC+1){sd.i=NSEC+2}else if(sd.i<NSEC+1){let n=sd.i+1;while(n>=2&&n<NSEC+1&&secFirst(n-2)<0)n++;if(n>=2&&secFirst(n-2)<0)return;sd.i=n;if(n>=2)jumpSection(n-2)}}
- else if(k==='OK'||k==='R'){if(sd.i===0){if(k==='OK')S.prof=PI}else if(sd.i===NSEC+2){if(k==='OK')S.RC={open:true,i:0}}else if(sd.i===1){if(k==='OK'){S.Q={open:true,q:'',k:0,z:'kb',r:0}}}else{jumpSection(sd.i-2);closeSideTo('grid')}}
+ if(k==='U'){let n=sd.i-1;while(n>=2&&secFirst(n-2)<0)n--;if(n>=2){sd.i=n;jumpSection(n-2)}else S.zone='lang'}
+ else if(k==='D'){let n=sd.i+1;while(n<=NSEC+1&&secFirst(n-2)<0)n++;if(n<=NSEC+1){sd.i=n;jumpSection(n-2)}}
+ else if(k==='OK'||k==='R'){if(!ROWS.length)return;if(secFirst(sd.i-2)>=0)jumpSection(sd.i-2);closeSideTo('grid')}
  else if(k==='BACK'||k==='L'){S.zone='app';S.app.i=3}}
 function appKey(k){const A=S.app;
  if(k==='U')A.i=Math.max(0,A.i-1);else if(k==='D')A.i=Math.min(APPM.length-1,A.i+1);
- else if(k==='R'){S.zone='side'}
+ else if(k==='R'){S.zone=ROWS.length?'grid':'side';setRow(S.G.row)}
  else if(k==='BACK'){S.zone='grid';play(S.P.ch)}
- else if(k==='OK'){if(A.i===0)S.prof=PI;else if(A.i===1)S.Q={open:true,q:'',k:0,z:'kb',r:0,from:'app'};else if(A.i===3){S.zone='grid';setRow(S.G.row)}else toast('guide',APPM[A.i][1]+' isn’t part of this prototype','The brief covers the Live TV guide')}}
+ else if(k==='OK'){if(A.i===0)S.prof=PI;else if(A.i===1)S.Q={open:true,q:'',k:0,z:'kb',r:0,from:'app'};else if(A.i===3){S.zone=ROWS.length?'grid':'side';setRow(S.G.row)}else if(A.i===5)S.RC={open:true,i:0};else toast('guide',APPM[A.i][1]+' isn’t part of this prototype','The brief covers the Live TV guide')}}
 function guideKey(k){const G=S.G;
  if(S.cal){const C=S.cal;
   if(k==='L'&&C.d>0)C.d--;else if(k==='R'&&C.d<6)C.d++;else if(k==='U'&&C.d-7>=0)C.d-=7;else if(k==='D'&&C.d+7<=6)C.d+=7;
@@ -626,17 +646,23 @@ function guideKey(k){const G=S.G;
   else if(k==='OK'){const o=DM[S.menu];if(o.w==='pick'){S.menu=null;S.cal={d:Math.max(2,S.view.d)};return}S.menu=null;setView(o.w,o.d);S.zone='grid';fixTop()}else if(k==='BACK')S.menu=null;return}
  if(S.zone==='side')return sideKey(k);
  if(S.zone==='app')return appKey(k);
- if(S.zone==='day'){if(k==='OK')S.menu=menuIndex();else if(k==='D'||k==='R'){S.zone='grid';setRow(G.row)}else if(k==='L'||k==='BACK')openSide();return}
+ if(S.lmenu!=null){if(k==='U')S.lmenu=Math.max(0,S.lmenu-1);else if(k==='D')S.lmenu=Math.min(LANGS.length-1,S.lmenu+1);else if(k==='BACK')S.lmenu=null;
+  else if(k==='OK'){S.lang=LANGS[S.lmenu];S.lmenu=null;buildRows();S.G.top=0;setRow(0);S.side.i=2+(ROWS[0]?ROWS[0].si:0);toast('check',S.lang==='All'?'Showing all languages':'Showing '+S.lang+' channels',ROWS.length+' channels in this view')}return}
+ if(S.zone==='lang'){if(k==='OK')S.lmenu=LANGS.indexOf(S.lang);else if(k==='R')S.zone='day';else if(k==='D')openSide();else if(k==='L'||k==='BACK'){S.zone='app';S.app.i=3}return}
+ if(S.zone==='day'){const di=dayIdx();
+  if(k==='L'){if(di>0)stepDay(di-1);else S.zone='lang'}else if(k==='R'){if(di<STEPS.length-1)stepDay(di+1)}
+  else if(k==='D'||k==='OK'){if(ROWS.length){S.zone='grid';setRow(G.row)}else openSide()}else if(k==='BACK'){S.zone='app';S.app.i=3}return}
+ if((S.zone==='grid'||S.zone==='chan')&&!ROWS.length){S.zone='side';return}
  if(S.zone==='chan'){const ch=ROWS[G.row].ch;
-  if(k==='OK')toggleFav(ch.c);else if(k==='R'){S.zone='grid';setRow(G.row)}else if(k==='L'||k==='BACK')openSide();
+  if(k==='OK')toggleFav(ch.c);else if(k==='R'){S.zone='grid';setRow(G.row)}else if(k==='L')openSide();else if(k==='BACK'){S.zone='app';S.app.i=3}
   else if(k==='U'){if(G.row>0){G.row--;fixTop()}else S.zone='day'}else if(k==='D'){if(G.row<ROWS.length-1){G.row++;fixTop()}}
   return}
  const ch=ROWS[G.row].ch,Lp=PROG[ch.c],p=focusP(),idx=Lp.indexOf(p);
  if(k==='R'){const np=Lp[idx+1];if(np&&np.s<maxWin()+120){G.ps=np.s;G.anc=Math.max(np.s,floorT());ensureVisible(np,1)}}
  else if(k==='L'){const np=Lp[idx-1];if(np&&focusable(np)){G.ps=np.s;G.anc=Math.max(np.s,floorT());ensureVisible(np,-1)}else S.zone='chan'}
- else if(k==='U'||k==='D'){const nr=G.row+(k==='D'?1:-1);if(k==='D'&&nr>=8&&!S.tip){S.tip=1;showTip()}if(nr<0){S.zone='day';return}if(nr>=ROWS.length)return;G.row=nr;const np=firstFocusable(ROWS[nr].ch.c,G.anc);G.ps=np.s;fixTop();ensureVisible(np,0)}
+ else if(k==='U'||k==='D'){const nr=G.row+(k==='D'?1:-1);if(nr<0){S.zone='day';return}if(nr>=ROWS.length)return;G.row=nr;const np=firstFocusable(ROWS[nr].ch.c,G.anc);G.ps=np.s;fixTop();ensureVisible(np,0)}
  else if(k==='OK')activate(p);
- else if(k==='BACK'){S.zone='day'}}
+ else if(k==='BACK'){S.zone='app';S.app.i=3}}
 function searchKey(k){const Q=S.Q;const R=results();
  if(k==='BACK'){const fr=Q.from;Q.open=false;if(fr==='app'){S.zone='app';S.app.i=1}else{S.zone='side';S.side.i=1}return}
  if(Q.z==='kb'){const c=Q.k%7,r=Math.floor(Q.k/7);
